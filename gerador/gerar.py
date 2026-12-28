@@ -117,7 +117,7 @@ T = {
   todos="Todos os conteúdos", blog_url="blog/",
   rod_frase="Otimize sua operação e organize sua gestão. Eleve o nível do seu negócio com o nosso apoio.",
   rod_serv="Serviços", serv=[("Gestão de Negócios", "#diagnostico", False), ("PMO as a Service", "#pmo", False), ("Assessoria Executiva", KCEA, True), ("Treinamentos Corporativos", VIAFOTO, True)],
-  rod_sobre="Sobre nós", rod_cont="Contato", telefone="Telefone", direitos="© KC Executiva 2026. Todos os direitos reservados.", topo_txt="Voltar ao topo",
+  rod_sobre="Sobre nós", rod_cont="Contato", telefone="Telefone", direitos="© KC Executiva 2026. Todos os direitos reservados.", topo_txt="Voltar ao topo", portal_txt="Área do colaborador",
   nota="",
   zap_rotulo="Conversar pelo WhatsApp",
 ),
@@ -193,7 +193,7 @@ T = {
   todos="All articles", blog_url="../blog/",
   rod_frase="Optimize your operation and organize your management. Take your business to the next level with our support.",
   rod_serv="Services", serv=[("Business Management", "#diagnostico", False), ("PMO as a Service", "#pmo", False), ("Executive Assistance", KCEA, True), ("Corporate Training", VIAFOTO, True)],
-  rod_sobre="About us", rod_cont="Contact", telefone="Phone", direitos="© KC Executiva 2026. All rights reserved.", topo_txt="Back to top",
+  rod_sobre="About us", rod_cont="Contact", telefone="Phone", direitos="© KC Executiva 2026. All rights reserved.", topo_txt="Back to top", portal_txt="Team area",
   nota="",
   zap_rotulo="Chat on WhatsApp",
 ),
@@ -290,7 +290,7 @@ def rodape(L, r, pagina):
       <nav aria-label="{L["rod_sobre"]}"><h2>{L["rod_sobre"]}</h2><ul>{sobre}</ul></nav>
       <nav aria-label="{L["rod_cont"]}"><h2>{L["rod_cont"]}</h2><ul>{cont}</ul></nav>
     </div>
-    <div class="rodape-base"><p style="margin:0">{L["direitos"]}</p><a href="#inicio">{L["topo_txt"]} ↑</a></div>
+    <div class="rodape-base"><p style="margin:0">{L["direitos"]}</p><div class="rodape-links"><a class="rodape-portal" href="/portal/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{L["portal_txt"]}</a><a href="#inicio">{L["topo_txt"]} ↑</a></div></div>
   </div>
 </footer>
 <a class="zap" data-whats="{L["zap_msg"]}" href="{ZAP}" aria-label="{L["zap_rotulo"]}" target="_blank" rel="noopener">{ZAP_SVG}</a>
@@ -501,5 +501,5 @@ urls = [(SITE, hoje, "1.0"), (SITE + "en/", hoje, "0.8"), (SITE + "blog/", posts
 urls += [(SITE + "blog/" + p["slug"], p["atualizado"], "0.7") for p in posts]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /portal/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 print(f"ok: {len(posts)} artigos ({ORIGEM}); mais recente: {posts[0]['slug']} {posts[0]['pub']}")
