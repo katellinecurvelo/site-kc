@@ -1,7 +1,7 @@
 // Portal KC: login com Google, cadastro de pessoas e permissões por área.
 // As permissões reais ficam nas regras do Firestore (servidor). A tela só reflete o que a pessoa pode ver.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, query, orderBy, limit, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const $ = s => document.querySelector(s);
@@ -56,7 +56,7 @@ async function semearEquipe() {
 $("#btGoogle").addEventListener("click", async () => {
   $("#lgErr").textContent = "";
   try {
-    await setPersistence(auth, browserSessionPersistence);
+    await setPersistence(auth, browserLocalPersistence);
     const p = new GoogleAuthProvider();
     p.setCustomParameters({ prompt: "select_account" });
     await signInWithPopup(auth, p);
