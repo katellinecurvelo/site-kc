@@ -1,0 +1,70 @@
+rules_version = '2';
+// Regras do Portal KC. Toda leitura e gravação passa por aqui, no servidor do Google.
+// Só entra quem tem cadastro ativo em /usuarios/{email}. Cada área exige a permissão da pessoa.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function email() { return request.auth.token.email.lower(); }
+    function dono() { return logado() && email() == 'katelline.curvelo@consultoriakc.com'; }
+    function cadastro() { return get(/databases/$(database)/documents/usuarios/$(email())).data; }
+    function membro() {
+      return dono() || (logado()
+        && exists(/databases/$(database)/documents/usuarios/$(email()))
+        && cadastro().ativo == true);
+    }
+    function admin() { return dono() || (membro() && cadastro().papel == 'admin'); }
+    function area(a) { return admin() || (membro() && cadastro().areas[a] == true); }
+
+    // Ao criar: quem criou e quando ficam gravados e não podem ser forjados.
+    function criacaoValida() {
+      return request.resource.data.criadoPor == email()
+        && request.resource.data.criadoEm == request.time;
+    }
+    // Ao editar: não pode trocar quem criou nem quando.
+    function edicaoValida() {
+      return request.resource.data.criadoPor == resource.data.criadoPor
+        && request.resource.data.criadoEm == resource.data.criadoEm;
+    }
+    // Excluir: administradora sempre; os demais só o que criaram, nos primeiros 15 minutos.
+    function podeExcluir() {
+      return admin() || (resource.data.criadoPor == email()
+        && request.time < resource.data.criadoEm + duration.value(15, 'm'));
+    }
+
+    match /usuarios/{e} {
+      allow read: if membro() && (e == email() || admin());
+      allow write: if admin();
+    }
+
+    match /config/{doc=**} {
+      allow read: if membro();
+      allow write: if admin();
+    }
+
+    // Registro de alterações e acessos: todos gravam o próprio registro; só a administradora lê.
+    match /log/{id} {
+      allow create: if membro() && request.resource.data.por == email()
+        && request.resource.data.em == request.time;
+      allow read: if admin();
+    }
+
+    // Áreas comuns: CRM, Minhas responsabilidades, Biblioteca, Manuais.
+    match /comum/{area}/itens/{id} {
+      allow read: if membro();
+      allow create: if membro() && criacaoValida();
+      allow update: if membro() && edicaoValida();
+      allow delete: if membro() && podeExcluir();
+    }
+
+    // Áreas restritas: fin (Financeiro), jur (Jurídico), com (Comercial), bsc (Planejamento).
+    match /restrito/{a}/itens/{id} {
+      allow read: if area(a);
+      allow create: if area(a) && criacaoValida();
+      allow update: if area(a) && edicaoValida();
+      allow delete: if area(a) && podeExcluir();
+    }
+  }
+}
