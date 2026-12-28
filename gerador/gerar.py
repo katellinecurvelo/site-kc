@@ -501,5 +501,5 @@ urls = [(SITE, hoje, "1.0"), (SITE + "en/", hoje, "0.8"), (SITE + "blog/", posts
 urls += [(SITE + "blog/" + p["slug"], p["atualizado"], "0.7") for p in posts]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /portal/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /portal/\nDisallow: /portal-novo/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 print(f"ok: {len(posts)} artigos ({ORIGEM}); mais recente: {posts[0]['slug']} {posts[0]['pub']}")
