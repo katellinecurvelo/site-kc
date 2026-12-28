@@ -143,6 +143,6 @@ onAuthStateChanged(auth, async user => {
     const all = await getDocs(collection(fs, "usuarios")); all.docs.forEach(d => { if (d.data().ativo !== false) addU(d.id, d.data()); });
     const meuId = addU(EMAIL, me.data());
     window.__KC_USERS = USERS; window.__KC_ID = meuId; iniciado = true;
-    const s = document.createElement("script"); s.src = "portal.js?v=8"; document.body.appendChild(s);
+    const s = document.createElement("script"); s.src = "portal.js?v=9"; document.body.appendChild(s);
   } catch (e) { await signOut(auth); telaLogin("Não foi possível abrir o portal. Tente de novo."); }
 });
