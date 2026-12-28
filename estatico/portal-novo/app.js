@@ -9,12 +9,8 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const DONO = "katelline.curvelo@consultoriakc.com";
 
 // Equipe inicial, cadastrada automaticamente no primeiro acesso da administradora.
-const EQUIPE_INICIAL = [
-  { email: "katelline.curvelo@consultoriakc.com", nome: "Katelline", papel: "admin", areas: { fin: true, jur: true, com: true, bsc: true } },
-  { email: "pedro.silva@consultoriakc.com", nome: "Pedro", papel: "equipe", areas: { fin: true, jur: true, com: true, bsc: true } },
-  { email: "adm@consultoriakc.com", nome: "Stefany", papel: "equipe", areas: { fin: false, jur: true, com: false, bsc: false } },
-  { email: "juliana.andrade@consultoriakc.com", nome: "Juliana", papel: "equipe", areas: { fin: false, jur: false, com: false, bsc: false } }
-];
+// Equipe inicial já cadastrada em 27/12/2026; novas pessoas entram pela Administração.
+const EQUIPE_INICIAL = [];
 
 const AREAS = [
   { id: "crm", nome: "CRM", txt: "Contatos, clientes, disparos e o histórico de relacionamento.", ic: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/>' },
@@ -68,7 +64,7 @@ $("#btGoogle").addEventListener("click", async () => {
 
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-sair]")) { await registrar("Saiu do portal"); await signOut(auth); return; }
-  if (e.target.closest("[data-home]")) { show("vHome"); return; }
+  if (e.target.closest("[data-home]")) { location.href = "./"; return; }
   const c = e.target.closest("[data-area]");
   if (c) {
     const a = c.dataset.area;
@@ -91,9 +87,10 @@ onAuthStateChanged(auth, async user => {
       return;
     }
     ME = Object.assign({ email }, snap.data());
-    renderHome();
-    show("vHome");
-    registrar("Entrou no portal");
+    if (!isAdmin()) { location.href = "./"; return; }
+    show("vAdm");
+    renderAdm();
+    registrar("Abriu a Administração");
   } catch (err) {
     await signOut(auth);
     show("vLogin");

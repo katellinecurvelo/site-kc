@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Migração de dados | Portal KC</title>
+<style>body{margin:0;padding:40px;font:15px/1.5 system-ui,sans-serif;background:#11243A;color:#F2F0EA}h1{margin:0 0 8px}p{color:#B9C2D0}#log{white-space:pre-wrap;background:#0B1828;border:1px solid #2C4562;border-radius:10px;padding:16px;margin-top:16px;max-height:60vh;overflow:auto;font:13px/1.5 ui-monospace,monospace}</style>
+</head>
+<body>
+<h1>Migração de dados</h1>
+<p>Uso interno da administradora: copia os dados do portal antigo para o banco do portal novo. Os arquivos escolhidos são lidos só neste navegador.</p>
+<input type="file" id="arq" multiple accept=".json">
+<div id="log">Aguardando login…</div>
+<script src="firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { initializeFirestore, doc, writeBatch, setDoc, getCountFromServer, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp(window.KC_FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = initializeFirestore(app, { ignoreUndefinedProperties: true });
+const L = t => { const e = document.getElementById("log"); e.textContent += "\n" + t; e.scrollTop = e.scrollHeight; };
+function enc(v) {
+  if (Array.isArray(v)) return v.map(x => Array.isArray(x) ? { _kcArr: enc(x) } : enc(x));
+  if (v && typeof v === "object") { const o = {}; for (const k in v) { if (v[k] !== undefined) o[k] = enc(v[k]); } return o; }
+  return v;
+}
+onAuthStateChanged(auth, u => { document.getElementById("log").textContent = u ? "Logada como " + u.email + ". Escolha os arquivos." : "Faça login no portal novo antes (mesmo navegador)."; });
+window.KC_RESULT = null;
+document.getElementById("arq").addEventListener("change", async e => {
+  const res = {};
+  for (const f of e.target.files) {
+    L("Lendo " + f.name + "…");
+    const obj = JSON.parse(await f.text());
+    for (const col of Object.keys(obj)) {
+      const docs = obj[col]; let n = 0;
+      const grande = col === "contatos_base";
+      for (let i = 0; i < docs.length; i += (grande ? 1 : 300)) {
+        const parte = docs.slice(i, i + (grande ? 1 : 300));
+        try {
+          if (grande) { await setDoc(doc(db, col, parte[0].id), enc(parte[0].data)); }
+          else { const b = writeBatch(db); parte.forEach(d => b.set(doc(db, col, d.id), enc(d.data))); await b.commit(); }
+          n += parte.length;
+        } catch (err) { L("ERRO em " + col + ": " + (err.code || err.message)); }
+      }
+      let total = "?";
+      try { total = (await getCountFromServer(collection(db, col))).data().count; } catch (x) {}
+      res[col] = { enviados: docs.length, gravados: n, noBanco: total };
+      L(col + ": " + n + "/" + docs.length + " gravados; no banco agora: " + total);
+    }
+  }
+  window.KC_RESULT = res; L("Concluído.");
+});
+</script>
+</body>
+</html>
