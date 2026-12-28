@@ -21,12 +21,13 @@ service cloud.firestore {
     // Quem pode ler e gravar cada coleção.
     function podeLer(col) {
       return (col == 'log') ? admin()
-        : (col in ['fin_mes', 'fin_nf']) ? area('fin')
-        : (col in ['contratos', 'modelos', 'propostas', 'pitches']) ? (area('jur') || area('com'))
+        : (col in ['fin_mes', 'fin_nf', 'drive_fin']) ? area('fin')
+        : (col in ['contratos', 'modelos', 'propostas', 'pitches', 'drive_com']) ? (area('jur') || area('com'))
         : membro();
     }
     function podeGravar(col) {
-      return (col in ['fin_mes', 'fin_nf']) ? area('fin')
+      return (col in ['fin_mes', 'fin_nf', 'drive_fin']) ? area('fin')
+        : (col == 'drive_com') ? (area('com') || area('jur'))
         : (col in ['contratos', 'modelos']) ? area('jur')
         : (col == 'propostas') ? (area('com') || area('jur'))
         : (col == 'pitches') ? area('com')
