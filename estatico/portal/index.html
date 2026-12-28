@@ -581,14 +581,14 @@ nav .sp2{flex:1}
 
  <section id="v-contatos" class="hide">
   <div class="top"><div><h1><span id="ctTitle">Contatos</span> <button class="hi" type="button" aria-label="Ajuda" data-h="Lista de todas as pessoas. Busque por nome, e-mail, empresa ou telefone e combine os filtros. Clique em uma linha para abrir a ficha ao lado, onde você muda a situação, escreve notas, edita dados e registra contatos.">?</button></h1><div class="sub" id="ctSub">Busca, filtros e histórico completo de cada pessoa</div></div>
-   <div style="display:flex;gap:8px"><button class="btn q" id="btExp" title="Baixa uma planilha (abre no Excel) com todos os contatos que aparecem com os filtros atuais">Exportar planilha</button><button class="btn q" id="btCopy" title="Copia os e-mails válidos de todos os contatos que aparecem com os filtros atuais, prontos para colar no Cco">Copiar e-mails filtrados</button><button class="btn" id="btNovo" title="Cadastra uma pessoa nova. Para cadastrar por foto ou planilha, use a Caixa de comandos">+ Novo contato</button></div></div>
+   <div style="display:flex;gap:8px"><button class="btn q" id="btExp" title="Baixa uma planilha (abre no Excel) com todos os contatos que aparecem com os filtros atuais">Exportar planilha</button><button class="btn q" id="btCopy" title="Copia os e-mails válidos de todos os contatos que aparecem com os filtros atuais, prontos para colar no Cco">Copiar e-mails filtrados</button><button class="btn q" id="btImp" title="Acrescenta contatos a partir de uma planilha (Excel ou CSV) com títulos na primeira linha: Nome, E-mail, Telefone, Empresa, Cargo, Projeto. Quem já está na base só tem os campos vazios completados.">Importar planilha</button><input type="file" id="fImp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="btNovo" title="Cadastra uma pessoa nova">+ Novo contato</button></div></div>
   <div class="filters">
    <span class="in-lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg><input class="in" id="q" placeholder="Buscar por nome, e-mail, empresa ou telefone"></span>
    <select id="fSit"><option value="">Todas as situações</option></select>
    <select id="fProj"><option value="">Todos os projetos</option></select>
    <select id="fUlt"><option value="">Último contato: qualquer</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="-180">Há mais de 180 dias</option><option value="-0">Nunca contactado</option></select>
    <select id="fResp"><option value="">Retorno: qualquer</option><option value="s">Respondeu</option><option value="n">Não respondeu</option></select>
-   <select id="fMail"><option value="">Com ou sem e-mail</option><option value="s">Com e-mail</option><option value="n">Sem e-mail</option></select><button class="hi" type="button" aria-label="Ajuda" data-h="Os filtros se somam. Exemplo: projeto Vitalis + Retorno &quot;Não respondeu&quot; + Último contato &quot;Há mais de 180 dias&quot; mostra quem vale reativar na Vitalis. Depois, &quot;Copiar e-mails filtrados&quot; copia essa lista.">?</button>
+   <select id="fMail"><option value="">Com ou sem e-mail</option><option value="s">Com e-mail</option><option value="n">Sem e-mail</option><option value="i">Dados incompletos</option></select><button class="hi" type="button" aria-label="Ajuda" data-h="Os filtros se somam. Exemplo: projeto Vitalis + Retorno &quot;Não respondeu&quot; + Último contato &quot;Há mais de 180 dias&quot; mostra quem vale reativar na Vitalis. Depois, &quot;Copiar e-mails filtrados&quot; copia essa lista.">?</button>
   </div>
   <div class="split">
    <div class="card"><div class="tw" id="tbCont"></div><div class="pager" id="pager"></div></div>
@@ -646,7 +646,7 @@ nav .sp2{flex:1}
 <div id="tip" class="hide"></div>
 
 <script src="firebase-config.js"></script>
-<script type="module" src="kc-firebase.js"></script>
+<script type="module" src="kc-firebase.js?v=2"></script>
 
 </body>
 </html>

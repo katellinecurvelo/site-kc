@@ -993,7 +993,7 @@ function filtered(){
  return C.filter(c=>{
   if(sit&&c.situacao!==sit)return false;if(pj&&!c.projetos.includes(pj))return false;
   if(rs==='s'&&!c.respondeu)return false;if(rs==='n'&&c.respondeu)return false;
-  if(em==='s'&&(!c.email||c.invalido))return false;if(em==='n'&&c.email)return false;
+  if(em==='s'&&(!c.email||c.invalido))return false;if(em==='n'&&c.email)return false;if(em==='i'&&!faltando(c).length)return false;
   if(u){const da=daysAgo(c.ult);if(u==='-0'){if(c.ult)return false;}else if(u[0]==='-'){if(!(da>180&&c.ult))return false;}else if(!(da<=+u))return false;}
   if(q&&!(c.nome+' '+c.email+' '+c.empresa+' '+c.telefone).toLowerCase().includes(q))return false;return true;});
 }
@@ -1003,17 +1003,17 @@ function renderContatos(){
  $('#fSit').classList.toggle('hide',view==='clientes');
  const L=filtered(),per=50,pages=Math.max(1,Math.ceil(L.length/per));if(page>=pages)page=0;
  const rows=L.slice(page*per,page*per+per);
- $('#tbCont').innerHTML=rows.length?`<table><tr><th>Contato</th><th>Disparos</th><th>Último contato</th><th>Situação</th></tr>`+rows.map(c=>`<tr class="click ${selId===c.id?'sel':''}" data-id="${esc(c.id)}"><td><b>${esc(c.nome||c.email||'(sem nome)')}</b><br><small>${c.nome?esc(c.email||c.telefone||'sem e-mail'):esc(c.telefone)}${c.empresa&&!(c.email||'').endsWith('@'+c.empresa)?' · '+esc(c.empresa):''}${c.invalido?' · inválido':''}</small></td><td>${c.nDisp}</td><td>${fmt(c.ult)||'<small>nunca</small>'}<br><small>${esc(shortDe(c.ultDe))}</small></td><td><span class="tag ${SITC[c.situacao]}">${esc(c.situacao)}</span>${c.respondeu?' <span class="tag t-ok">respondeu</span>':''}</td></tr>`).join('')+'</table>':'<div class="muted">Nenhum contato com esses filtros.</div>';
+ $('#tbCont').innerHTML=rows.length?`<table><tr><th>Contato</th><th>Disparos</th><th>Último contato</th><th>Situação</th></tr>`+rows.map(c=>`<tr class="click ${selId===c.id?'sel':''}" data-id="${esc(c.id)}"><td><b>${esc(c.nome||c.email||'(sem nome)')}</b><br><small>${c.nome?esc(c.email||c.telefone||'sem e-mail'):esc(c.telefone)}${c.empresa&&!(c.email||'').endsWith('@'+c.empresa)?' · '+esc(c.empresa):''}${c.invalido?' · inválido':''}${!c.email||!c.telefone?' · <span style="color:var(--warn)">incompleto</span>':''}</small></td><td>${c.nDisp}</td><td>${fmt(c.ult)||'<small>nunca</small>'}<br><small>${esc(shortDe(c.ultDe))}</small></td><td><span class="tag ${SITC[c.situacao]}">${esc(c.situacao)}</span>${c.respondeu?' <span class="tag t-ok">respondeu</span>':''}</td></tr>`).join('')+'</table>':'<div class="muted">Nenhum contato com esses filtros.</div>';
  $('#pager').innerHTML=`${nfmt(L.length)} contatos · página ${page+1} de ${pages} <button class="btn q" data-p="-1" ${page?'':'disabled'}>‹</button><button class="btn q" data-p="1" ${page<pages-1?'':'disabled'}>›</button>`;
 }
 function renderFicha(id){
  const c=byId[id];const F=$('#ficha');if(!c){F.innerHTML='<div class="muted">Selecione um contato para ver a ficha.</div>';return;}
  const opt=SIT.map(s=>`<option ${s===c.situacao?'selected':''}>${esc(s)}</option>`).join('');
- F.innerHTML=`<h2>${esc(c.nome||c.email||'(sem nome)')}</h2><div class="sub">${esc(c.empresa)}${c.empresa&&c.lista?' · ':''}${esc(c.lista)}</div>
+ const fl=faltando(c);F.innerHTML=`<h2>${esc(c.nome||c.email||'(sem nome)')}</h2><div class="sub">${esc(c.empresa)}${c.empresa&&c.lista?' · ':''}${esc(c.lista)}</div>${fl.length?`<div style="margin:8px 0;padding:6px 10px;border-radius:8px;border:1px solid var(--warn);font-size:12.5px">Dados incompletos: falta ${esc(fl.join(', '))}. Clique em Editar dados para completar.</div>`:''}
  <dl><dt>E-mail</dt><dd>${esc(c.email)||'<span class="muted">não informado</span>'}${c.invalido?' <span class="tag t-no">inválido</span>':''}</dd>
  <dt>Telefone</dt><dd>${esc(c.telefone)||'<span class="muted">não informado</span>'}</dd>${c.cargo?`<dt>Cargo</dt><dd>${esc(c.cargo)}</dd>`:''}
  <dt>Situação ${HI('Escolha a situação atual e clique em Salvar. Cliente ativo: contrato vigente. Cliente a confirmar: veio de etiqueta antiga, precisa de revisão. Prospect: em negociação. Colaborador: equipe da KC. Lead frio: contato de lista ou evento, sem relacionamento ainda.')}</dt><dd><select id="eSit">${opt}</select></dd>
- <dt>Projetos</dt><dd>${esc(c.projetos.join(', '))}</dd>
+ <dt>Projetos ${HI(PROJ_HINT)}</dt><dd>${esc(c.projetos.join(', '))||'<span class="muted">nenhum</span>'}</dd>
  <dt>Disparos recebidos</dt><dd>${c.nDisp}${c.respondeu?' · já respondeu':''}</dd>
  <dt>Último contato</dt><dd>${c.ult?fmt(c.ult)+', '+esc(c.ultTipo)+(c.ultDe?' por '+esc(c.ultDe):''):'nunca'}</dd>${c.prox?`<dt>Próximo</dt><dd>${fmt(c.prox.data)}, ${esc(c.prox.tipo)}: ${esc(c.prox.assunto)}</dd>`:''}
  ${c.tags.length?`<dt>Assuntos</dt><dd>${esc(c.tags.join(', '))}</dd>`:''}
@@ -1118,8 +1118,70 @@ async function applyOps(ops){
 }
 
 // ---------- dialogs (simples)
-function editDialog(c){const nome=prompt('Nome:'+(isAdmin()?'':' (só correção de grafia ou complemento)'),c.nome);if(nome===null)return;if(!nomeOk(c.nome,nome)){alertNome(c.nome,nome);return;}const email=prompt('E-mail:',c.email);if(email===null)return;const tel=prompt('Telefone:',c.telefone);if(tel===null)return;const emp=prompt('Empresa:',c.empresa);if(emp===null)return;const cg=prompt('Cargo:',c.cargo||'');if(cg===null)return;const pj=prompt('Projetos (separados por vírgula):',c.projetos.join(', '));if(pj===null)return;
- writeReg(c.id,{nome,email:email.trim(),telefone:tel,empresa:emp,cargo:cg,projetos:pj.split(',').map(s=>s.trim()).filter(Boolean)}).then(()=>toast('Dados atualizados.'));}
+function editDialog(c){contactForm(c);}
+
+// ---------- cadastro e edição de contato (formulário com validação)
+const RX_MAIL=/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i;
+function mailOk(e){e=String(e||'').trim();return !e||RX_MAIL.test(e);}
+function normTel(t){t=String(t||'').trim();if(!t)return {ok:true,v:''};
+ if(/[^\d\s+().\-]/.test(t))return {ok:false,msg:'Telefone: use só números (pode ter +, espaço, parênteses e hífen).'};
+ let d=t.replace(/\D/g,'');const intl=/^\s*(\+|00)/.test(t);if(/^\s*00/.test(t))d=d.slice(2);
+ if(!intl&&(d.length===10||d.length===11))d='55'+d;
+ if(d.length<11||d.length>15)return {ok:false,msg:'Telefone: informe o código do país, o DDD e o número. Exemplo: +55 11 98765-4321.'};
+ if(d.startsWith('55')&&(d.length===12||d.length===13)){const n=d.slice(4);return {ok:true,v:'+55 ('+d.slice(2,4)+') '+n.slice(0,n.length-4)+'-'+n.slice(-4)};}
+ return {ok:true,v:'+'+d};}
+function faltando(c){const f=[];if(!c.email)f.push('e-mail');if(!c.telefone)f.push('telefone');if(!c.empresa)f.push('empresa');if(!(c.projetos||[]).length)f.push('projeto');return f;}
+const PROJ_HINT='Projeto é a frente da KC à qual a pessoa está ligada, como uma etiqueta. Serve para filtrar listas e disparos. Uma pessoa pode estar em mais de um.';
+function projChecks(sel){const L=[...new Set(projList().concat(sel||[]))].sort();
+ return `<div class="fld"><label>Projetos <small style="font-weight:400;opacity:.75">(${PROJ_HINT})</small></label><div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 6px">${L.map(p=>`<label style="display:flex;align-items:center;gap:5px;font-weight:400;margin:0"><input type="checkbox" data-pj value="${esc(p)}" ${(sel||[]).includes(p)?'checked':''}${!isAdmin()&&(sel||[]).includes(p)?' disabled':''}> ${esc(p)}</label>`).join('')}</div><input id="cfProjN" placeholder="Outro projeto (opcional). Exemplo: Treinamentos"></div>`;}
+function contactForm(c){const novo=!c;c=c||{nome:'',email:'',telefone:'',empresa:'',cargo:'',projetos:['KC Assessoria']};
+ const emps=[...new Set(C.map(x=>x.empresa).filter(Boolean))].sort().slice(0,800);
+ modal(`<h3>${novo?'Novo contato':'Editar dados de '+esc(c.nome||c.email)}</h3>
+ ${fld('cfNome','Nome completo *',c.nome,'text',isAdmin()||novo?'':'title="Só correção de grafia ou complemento"')}
+ <div class="g2f">${fld('cfMail','E-mail',c.email,'email','placeholder="nome@empresa.com.br"')}${fld('cfTel','Telefone (com código do país e DDD)',c.telefone,'tel','placeholder="+55 11 98765-4321" inputmode="tel"')}</div>
+ <div class="g2f">${fld('cfEmp','Empresa',c.empresa,'text','list="dlCfEmp"')}${fld('cfCargo','Cargo',c.cargo||'')}</div>
+ <datalist id="dlCfEmp">${emps.map(e=>`<option value="${esc(e)}">`).join('')}</datalist>
+ ${projChecks(c.projetos)}
+ <p class="pt-s" style="margin:4px 0 0">Sem e-mail ou telefone, o contato é salvo e fica marcado como "dados incompletos".</p>`,
+ async f=>{const g=s=>f.querySelector(s).value.trim();const nome=g('#cfNome').replace(/\s+/g,' ');const email=g('#cfMail').toLowerCase();
+  if(!nome)return 'Informe o nome.';
+  if(!novo&&!nomeOk(c.nome,nome))return 'Troca de nome não permitida. Você pode corrigir a grafia ou completar o nome. Para trocar, fale com a Katelline.';
+  if(!mailOk(email))return 'E-mail inválido. Use o formato nome@empresa.com.br.';
+  const t=normTel(g('#cfTel'));if(!t.ok)return t.msg;
+  if(email&&byEmail[email]&&byEmail[email].some(x=>x.id!==c.id)){const o=byEmail[email][0];return 'Este e-mail já está na ficha de '+(o.nome||o.email)+'. Abra essa ficha para completar os dados.';}
+  const pk=phoneKey(t.v);if(pk&&byPhone[pk]&&byPhone[pk].some(x=>x.id!==c.id)&&phoneKey(c.telefone)!==pk){const o=byPhone[pk][0];return 'Este telefone já está na ficha de '+(o.nome||o.email)+'.';}
+  let pj=[...f.querySelectorAll('[data-pj]:checked')].map(x=>x.value);const pn=g('#cfProjN');if(pn)pn.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!pj.includes(x))pj.push(x);});
+  if(!isAdmin()&&!novo)pj=[...new Set((c.projetos||[]).concat(pj))];
+  const d={nome,email,telefone:t.v,empresa:g('#cfEmp'),cargo:g('#cfCargo'),projetos:pj};
+  if(novo){if(!db)return 'Sem conexão com a base. Nada foi gravado.';const id='nov-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   await writeReg(id,Object.assign(d,{novo:true,tags:[],situacao:'Contato',nota:'',origem:'Cadastro manual',entrada:iso(TODAY),criadoLogin:LOGIN?LOGIN.id:null,criadoEm:new Date().toISOString()}));
+   selId=id;$('#q').value=nome;['#fSit','#fProj','#fUlt','#fResp','#fMail'].forEach(x=>{$(x).value='';});page=0;renderContatos();renderFicha(id);
+   const fl=faltando(d);toast('Contato criado.'+(fl.length?' Falta: '+fl.join(', ')+'.':''));}
+  else{await writeReg(c.id,d);toast('Dados atualizados.');}
+ },false,{wide:true});}
+
+// ---------- importar planilha (só acrescenta: não troca dados de quem já existe)
+const ICOLS={nome:/^(nome|name|contato|nome completo|full name)$/i,email:/e-?mail/i,telefone:/tel|fone|celular|whats|phone/i,empresa:/empresa|company|organiza/i,cargo:/cargo|fun[cç][aã]o|title|position/i,projeto:/projeto/i};
+async function importarContatos(file){let rows;try{rows=await readSheet(file);}catch(e){toast('Não consegui ler a planilha.');return;}
+ rows=(rows||[]).filter(r=>r&&r.some(v=>String(v||'').trim()));if(rows.length<2){toast('A planilha está vazia.');return;}
+ const H=rows[0].map(h=>String(h||'').trim());const col={};for(const k in ICOLS){let i=H.findIndex(h=>ICOLS[k].test(h));if(k==='nome'&&i<0)i=H.findIndex(h=>/nome|name/i.test(h)&&!/empresa|company/i.test(h));col[k]=i;}
+ if(col.email<0&&col.nome<0&&col.telefone<0){toast('Não achei as colunas. A primeira linha precisa ter títulos como Nome, E-mail, Telefone, Empresa, Cargo, Projeto.');return;}
+ const v=(r,k)=>col[k]>=0?String(r[col[k]]==null?'':r[col[k]]).trim():'';
+ const ok=[],ruins=[],vistos=new Set();
+ rows.slice(1).forEach((r,ix)=>{const ln=ix+2;const o={op:'novo_contato',nome:v(r,'nome').replace(/\s+/g,' '),email:v(r,'email').toLowerCase(),empresa:v(r,'empresa'),cargo:v(r,'cargo'),projetos:v(r,'projeto')?v(r,'projeto').split(/[,;]/).map(x=>x.trim()).filter(Boolean):[]};
+  if(!o.nome&&!o.email&&!v(r,'telefone')){ruins.push('linha '+ln+': sem nome, e-mail ou telefone');return;}
+  if(!mailOk(o.email)){ruins.push('linha '+ln+': e-mail inválido ('+o.email+')');return;}
+  const t=normTel(v(r,'telefone'));if(!t.ok){ruins.push('linha '+ln+': telefone inválido ('+v(r,'telefone')+')');return;}o.telefone=t.v;
+  const k=o.email||phoneKey(o.telefone)||norm(o.nome);if(vistos.has(k)){ruins.push('linha '+ln+': repetida na planilha');return;}vistos.add(k);ok.push(o);});
+ const exist=ok.filter(o=>matchExisting(o)),novos=ok.length-exist.length;
+ modal(`<h3>Importar contatos</h3><p class="pt-s">Arquivo: ${esc(file.name)}</p>
+ <ul style="margin:8px 0 10px 18px;line-height:1.6"><li><b>${nfmt(novos)}</b> contatos novos serão cadastrados.</li><li><b>${nfmt(exist.length)}</b> já estão na base: só completo os campos vazios e acrescento o projeto, sem trocar nada do que já existe.</li><li><b>${nfmt(ruins.length)}</b> linhas com problema não entram${ruins.length?':':'.'}</li></ul>
+ ${ruins.length?`<div style="max-height:130px;overflow:auto;font-size:12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:6px 8px;margin-bottom:10px">${ruins.slice(0,200).map(esc).join('<br>')}</div>`:''}
+ ${fld('ipCtProj','Projeto para todos (opcional)','','text','list="dlCfProj" placeholder="Exemplo: KC Assessoria"')}<datalist id="dlCfProj">${projList().map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+ <p class="pt-s">${PROJ_HINT}</p>`,
+ async f=>{if(!ok.length)return 'Nenhuma linha válida para importar.';const pj=f.querySelector('#ipCtProj').value.trim();
+  const ops=ok.map(o=>Object.assign({},o,{projetos:pj&&!o.projetos.includes(pj)?o.projetos.concat([pj]):o.projetos,origem:'Planilha '+file.name}));
+  const n=await applyOps(ops);toast(nfmt(n)+' contatos importados ('+nfmt(novos)+' novos).');},false,{ok:'Importar',wide:true});}
 function alertNome(a,b){toast('Troca de nome não permitida: "'+a+'" para "'+b+'". Você pode corrigir a grafia ou completar o nome. Para trocar, fale com a Katelline.');}
 function contatoDialog(c){const a=prompt('Assunto do contato:');if(!a)return;const canal=prompt('Canal (E-mail, WhatsApp, Ligação, Reunião):','E-mail')||'Contato';const de=prompt('Por qual conta ou pessoa?','Gmail KC')||'';const dt=prompt('Data (AAAA-MM-DD):',iso(TODAY))||iso(TODAY);
  addHist(c.id,{data:dt,tipo:canal,texto:a,de}).then(()=>toast('Contato registrado.'));}
@@ -1271,8 +1333,9 @@ document.addEventListener('click',e=>{
  const td=e.target.closest('tr[data-d]');if(td){selDisp=td.dataset.d;if(view!=='disparos')document.querySelector('nav button[data-v=disparos]').click();else renderDisparos();}});
 $('#btExp').onclick=()=>{const L=filtered();if(!L.length){toast('Nenhum contato com esses filtros.');return;}const nm=[view==='clientes'?'clientes-ativos':'contatos',$('#fProj').value,$('#fSit').value].filter(Boolean).join(' ');saveList(L,nm);};
 $('#btCopy').onclick=()=>{const L=filtered().filter(c=>c.email&&!c.invalido);copy(L.map(c=>c.email).join(', '),L.length);};
-$('#btNovo').onclick=()=>{const nome=prompt('Nome:');if(nome===null)return;const email=prompt('E-mail:')||'';const tel=prompt('Telefone:')||'';const emp=prompt('Empresa:')||'';const pj=prompt('Projetos (separados por vírgula):','KC Assessoria')||'';
- applyOps([{op:'novo_contato',nome,email:email.trim(),telefone:tel,empresa:emp,projetos:pj.split(',').map(s=>s.trim()).filter(Boolean)}]).then(()=>toast('Contato criado.'));};
+$('#btNovo').onclick=()=>contactForm(null);
+$('#btImp').onclick=()=>$('#fImp').click();
+$('#fImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importarContatos(f);};
 $('#btNovoDisp').onclick=()=>{const assunto=prompt('Assunto do disparo:');if(!assunto)return;const data=prompt('Data (AAAA-MM-DD):',iso(TODAY))||iso(TODAY);const de=prompt('Conta de origem:','Gmail ADM')||'';const canal=prompt('Canal:','E-mail')||'E-mail';
  const alvo=prompt('Cole os e-mails dos destinatários, ou escreva o nome de um projeto ('+projList().join(', ')+'):');if(!alvo)return;
  const op={op:'registrar_disparo',assunto,data,de,canal};if(parseEmails(alvo).length)op.emails=[alvo];else{op.filtro={projeto:alvo.trim()};op.projeto=alvo.trim();}
@@ -1332,4 +1395,28 @@ async function init(){
  db.collection('disparos').onSnapshot(snap=>{const n={};snap.docs.forEach(x=>n[x.id]=x.data());DISP=n;if(!snap.metadata||!snap.metadata.fromCache)done();resolveNames().then(build);},e=>{status('Erro ao ler disparos: '+(e&&e.message||''));});
 }
 init();
+
+// ---------- ocultar valores (olhinho): esconde valores em dinheiro, percentuais, contagens e nomes de clientes
+(function(){let on=false;try{on=localStorage.getItem('kcOculto')==='1';}catch(e){}
+ const st=document.createElement('style');st.textContent='body.kc-oculto .kc-sens{filter:blur(7px);-webkit-user-select:none;user-select:none}body.kc-oculto text.kc-sens,body.kc-oculto tspan.kc-sens{opacity:0}.kc-eye{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;opacity:.85;padding:2px 6px}.kc-eye svg{width:17px;height:17px}.kc-eye:hover{opacity:1}';document.head.appendChild(st);
+ const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+ const MONEY=/-?R\$\s?-?[\d.,]+(?:\s?(?:mil|mi|bi|k))?|[-+]?\d+(?:[.,]\d+)?\s?%/g;
+ const NAMECOL=/cliente|empresa|contato|nome|contratante|contratada|tomador|parte|destinat|respons[aá]vel pelo cliente/i;
+ const NUMCOL=/valor|receita|despesa|total|saldo|resultado|lucro|custo|pre[cç]o|enviados|retornos|inv[aá]lidos|disparos|qtd|quantidade|n[ºo°]\.?\s|parcela|imposto|margem/i;
+ const KPI='.fk b,.fk span,.fk em,.kpi .v,.kp4 b,.fhb-v,.fin-nt b,td.n';
+ function mark(el){if(el&&el.classList&&!el.closest('.kc-eye,.pwm,input,textarea,select,button.kc-eye'))el.classList.add('kc-sens');}
+ function scan(){const root=document.body;
+  root.querySelectorAll(KPI).forEach(mark);
+  root.querySelectorAll('svg text').forEach(t=>{if(/\d/.test(t.textContent))mark(t);});
+  root.querySelectorAll('table').forEach(tb=>{const hs=[...tb.querySelectorAll('tr:first-child th, thead th')];if(!hs.length)return;
+   hs.forEach((h,i)=>{const tx=h.textContent.trim();if(NAMECOL.test(tx)||NUMCOL.test(tx)){tb.querySelectorAll('tr').forEach(r=>{const c=r.children[i];if(c&&c.tagName==='TD')mark(c);});}});});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,.kc-sens,.kc-eye,textarea,input,select,svg'))return NodeFilter.FILTER_REJECT;MONEY.lastIndex=0;return MONEY.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{const p=n.parentElement;const t=n.nodeValue;MONEY.lastIndex=0;const m=t.match(MONEY)||[];if(m.join('').length>=t.trim().length*0.6&&p.children.length===0){mark(p);return;}
+   const fr=document.createDocumentFragment();let last=0;t.replace(MONEY,(x,off)=>{fr.appendChild(document.createTextNode(t.slice(last,off)));const sp=document.createElement('span');sp.className='kc-sens';sp.textContent=x;fr.appendChild(sp);last=off+x.length;return x;});fr.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(fr,n);});}
+ let tm=null,busy=false;const mo=new MutationObserver(()=>{if(!on||busy)return;clearTimeout(tm);tm=setTimeout(()=>{busy=true;try{scan();}finally{mo.takeRecords();busy=false;}},120);});
+ function botoes(){document.querySelectorAll('.pt-who,.who').forEach(w=>{let b=w.querySelector('.kc-eye');if(!b){b=document.createElement('button');b.type='button';b.className='kc-eye';w.insertBefore(b,w.firstChild);b.onclick=()=>set(!on);}b.innerHTML=(on?EYE_OFF:EYEI)+'<span>'+(on?'Mostrar valores':'Ocultar valores')+'</span>';b.title=on?'Mostrar valores e nomes de clientes':'Ocultar valores, números e nomes de clientes (para compartilhar a tela)';b.setAttribute('aria-pressed',on);});}
+ function set(v){on=v;try{localStorage.setItem('kcOculto',v?'1':'0');}catch(e){}document.body.classList.toggle('kc-oculto',on);if(on){busy=true;try{scan();}finally{mo.takeRecords();busy=false;}}botoes();}
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true});set(on);
+})();
 })();

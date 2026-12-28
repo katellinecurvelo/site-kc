@@ -44,7 +44,7 @@ const dbShim = {
     return {
       onSnapshot(cb, err) {
         if (col === "acesso") { setTimeout(() => cb(NADA), 0); return () => {}; }
-        return onSnapshot(colRef(col), snap => {
+        return onSnapshot(colRef(col), { includeMetadataChanges: true }, snap => {
           const m = CACHE[col] || (CACHE[col] = {});
           snap.docs.forEach(d => { m[d.id] = d.data(); });
           cb({ docs: snap.docs.map(d => ({ id: d.id, data: () => dec(d.data()) })), metadata: { fromCache: snap.metadata.fromCache } });
@@ -143,6 +143,6 @@ onAuthStateChanged(auth, async user => {
     const all = await getDocs(collection(fs, "usuarios")); all.docs.forEach(d => { if (d.data().ativo !== false) addU(d.id, d.data()); });
     const meuId = addU(EMAIL, me.data());
     window.__KC_USERS = USERS; window.__KC_ID = meuId; iniciado = true;
-    const s = document.createElement("script"); s.src = "portal.js?v=1"; document.body.appendChild(s);
+    const s = document.createElement("script"); s.src = "portal.js?v=2"; document.body.appendChild(s);
   } catch (e) { await signOut(auth); telaLogin("Não foi possível abrir o portal. Tente de novo."); }
 });
