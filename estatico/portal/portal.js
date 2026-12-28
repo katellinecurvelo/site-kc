@@ -1398,7 +1398,7 @@ init();
 
 // ---------- ocultar valores (olhinho): esconde valores em dinheiro, percentuais, contagens e nomes de clientes
 (function(){let on=false;try{on=localStorage.getItem('kcOculto')==='1';}catch(e){}
- const st=document.createElement('style');st.textContent='body.kc-oculto .kc-sens{filter:blur(7px);-webkit-user-select:none;user-select:none}body.kc-oculto text.kc-sens,body.kc-oculto tspan.kc-sens{opacity:0}.kc-eye{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;opacity:.85;padding:2px 6px}.kc-eye svg{width:17px;height:17px}.kc-eye:hover{opacity:1}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='body.kc-oculto .kc-sens{filter:blur(7px);-webkit-user-select:none;user-select:none}body.kc-oculto text.kc-sens,body.kc-oculto tspan.kc-sens{opacity:0}.kc-eye{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;opacity:.85;padding:2px 6px}.kc-eye svg{width:17px;height:17px}.kc-eye:hover{opacity:1}.sb-who .kc-eye,.who .kc-eye{display:flex;padding:0 0 6px}';document.head.appendChild(st);
  const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
  const MONEY=/-?R\$\s?-?[\d.,]+(?:\s?(?:mil|mi|bi|k))?|[-+]?\d+(?:[.,]\d+)?\s?%/g;
  const NAMECOL=/cliente|empresa|contato|nome|descri[cç][aã]o|observa|t[ií]tulo|contratante|contratada|tomador|parte|destinat|respons[aá]vel pelo cliente/i;
