@@ -18,24 +18,26 @@ service cloud.firestore {
     function admin() { return dono() || (membro() && cadastro().papel == 'admin'); }
     function area(a) { return admin() || (membro() && cadastro().areas[a] == true); }
 
-    // Ao criar: quem criou e quando ficam gravados e não podem ser forjados.
-    function criacaoValida() {
-      return request.resource.data.criadoPor == email()
-        && request.resource.data.criadoEm == request.time;
+    // Quem pode ler e gravar cada coleção.
+    function podeLer(col) {
+      return (col == 'log') ? admin()
+        : (col in ['fin_mes', 'fin_nf']) ? area('fin')
+        : (col in ['contratos', 'modelos', 'propostas', 'pitches']) ? (area('jur') || area('com'))
+        : membro();
     }
-    // Ao editar: não pode trocar quem criou nem quando.
-    function edicaoValida() {
-      return request.resource.data.criadoPor == resource.data.criadoPor
-        && request.resource.data.criadoEm == resource.data.criadoEm;
-    }
-    // Excluir: administradora sempre; os demais só o que criaram, nos primeiros 15 minutos.
-    function podeExcluir() {
-      return admin() || (resource.data.criadoPor == email()
-        && request.time < resource.data.criadoEm + duration.value(15, 'm'));
+    function podeGravar(col) {
+      return (col in ['fin_mes', 'fin_nf']) ? area('fin')
+        : (col in ['contratos', 'modelos']) ? area('jur')
+        : (col == 'propostas') ? (area('com') || area('jur'))
+        : (col == 'pitches') ? area('com')
+        : col.matches('pe_.*') ? area('bsc')
+        : (col == 'contatos_base') ? admin()
+        : (col in ['registros', 'disparos', 'biblioteca']) ? membro()
+        : admin();
     }
 
     match /usuarios/{e} {
-      allow read: if membro() && (e == email() || admin());
+      allow read: if membro();
       allow write: if admin();
     }
 
@@ -44,27 +46,23 @@ service cloud.firestore {
       allow write: if admin();
     }
 
-    // Registro de alterações e acessos: todos gravam o próprio registro; só a administradora lê.
+    // Registro de alterações e acessos: cada um grava o próprio registro; só a administradora lê; ninguém altera.
     match /log/{id} {
-      allow create: if membro() && request.resource.data.por == email()
-        && request.resource.data.em == request.time;
+      allow create: if membro() && (admin() || request.resource.data.por == email());
       allow read: if admin();
     }
 
-    // Áreas comuns: CRM, Minhas responsabilidades, Biblioteca, Manuais.
-    match /comum/{area}/itens/{id} {
-      allow read: if membro();
-      allow create: if membro() && criacaoValida();
-      allow update: if membro() && edicaoValida();
-      allow delete: if membro() && podeExcluir();
-    }
-
-    // Áreas restritas: fin (Financeiro), jur (Jurídico), com (Comercial), bsc (Planejamento).
-    match /restrito/{a}/itens/{id} {
-      allow read: if area(a);
-      allow create: if area(a) && criacaoValida();
-      allow update: if area(a) && edicaoValida();
-      allow delete: if area(a) && podeExcluir();
+    // Demais coleções do portal. _kcPor e _kcEm guardam quem criou e quando, e não podem ser alterados.
+    // Excluir: administradora sempre; os demais só o que criaram, nos primeiros 15 minutos.
+    match /{col}/{id} {
+      allow read: if podeLer(col);
+      allow create: if podeGravar(col) && (admin()
+        || (request.resource.data._kcPor == email() && request.resource.data._kcEm == request.time));
+      allow update: if col != 'log' && podeGravar(col) && (!('_kcPor' in resource.data)
+        || (request.resource.data._kcPor == resource.data._kcPor && request.resource.data._kcEm == resource.data._kcEm));
+      allow delete: if col != 'log' && podeGravar(col) && (admin()
+        || ('_kcPor' in resource.data && resource.data._kcPor == email()
+            && request.time < resource.data._kcEm + duration.value(15, 'm')));
     }
   }
 }
