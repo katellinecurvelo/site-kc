@@ -58,12 +58,15 @@ T = {
     dict(id="planejamento", aba="Planejamento Estratégico", selo="Planejamento Estratégico", h="Da estratégia à rotina da operação.",
          sub="Objetivos desdobrados em metas, indicadores e planos de ação que a empresa consegue acompanhar.", cta="Quero planejar com a KC",
          msg="Olá! Quero conversar sobre Planejamento Estratégico."),
+    dict(id="processos", aba="Gestão de Processos", selo="Gestão de Processos", h="Excelência operacional por meio da análise profunda de processos.",
+         sub="Somos especializados em identificar oportunidades de melhoria e implementar soluções sob medida para impulsionar o desempenho da sua empresa.",
+         cta="Quero melhorar meus processos", msg="Olá! Quero conversar sobre Gestão de Processos."),
     dict(id="pmo", aba="PMO as a Service", selo="PMO as a Service", h="A estrutura de um escritório de projetos, sem montar um.",
          sub="Profissionais alocados na sua empresa, selecionados e supervisionados pela KC, para manter o padrão, os prazos e os valores da casa.",
          cta="Quero conhecer o PMO", msg="Olá! Quero conversar sobre PMO as a Service."),
-    dict(id="diagnostico", aba="Diagnóstico da Empresa", selo="Diagnóstico da Empresa", h="Antes de qualquer solução, entender.",
-         sub="Um diagnóstico completo de processos, fluxos, áreas críticas e oportunidades, para saber por onde começar.",
-         cta="Quero um diagnóstico", msg="Olá! Quero conversar sobre o Diagnóstico da Empresa."),
+    dict(id="diagnostico", aba="Diagnóstico de Gestão", selo="Diagnóstico de Gestão", h="Antes de qualquer solução, entender.",
+         sub="Um diagnóstico completo de processos, pessoas, tecnologias, áreas críticas e oportunidades, para saber por onde começar.",
+         cta="Quero um diagnóstico GRATUITO!", msg="Olá! Quero solicitar o Diagnóstico de Gestão gratuito."),
     dict(id="treinamentos", aba="Treinamentos Corporativos", selo="Treinamentos Corporativos", h="Um novo olhar para a gestão de pessoas.",
          sub="Treinamentos vivenciais que usam a fotografia para desenvolver liderança, cultura e resultado. Para líderes, gestores e equipes de todas as áreas.",
          cta="Conheça a experiência"),
@@ -74,7 +77,7 @@ T = {
   cap=[
     dict(img="consultoria", q="O centro do nosso trabalho", h="Consultoria em Gestão", p=[
       "Na <b>Consultoria em Gestão</b>, transformamos a forma como empresas organizam e conduzem seus negócios. Atuamos na estruturação de processos, gestão de rotinas e apoio estratégico para que líderes e equipes tenham mais clareza, eficiência e resultados sustentáveis.",
-      "Começamos com um diagnóstico completo da empresa e seguimos com planejamento estratégico, revisão de processos, estruturação organizacional e apoio estratégico na área financeira, incluindo FP&amp;A e auditorias internas. Quando o cliente precisa de estrutura para os projetos, oferecemos o PMO as a Service."]),
+      "Começamos com um diagnóstico completo da empresa e seguimos com planejamento estratégico, revisão de processos, estruturação organizacional e apoio estratégico nas diversas áreas do seu negócio. Quando o cliente precisa de estrutura para os projetos, oferecemos o PMO as a Service."]),
     dict(img="assessoria", q="Desde 2026, KCEA", h="Assessoria Executiva", p=[
       "Na <b>Assessoria Executiva</b>, atuamos lado a lado com gestores e empreendedores, oferecendo suporte estratégico e operacional de alto nível. Com atuação técnica, analítica e confidencial, garantimos que líderes tenham tempo para focar no crescimento do negócio, enquanto cuidamos da organização, priorização e execução das demandas operacionais."],
       ev=["Em 2026, a KC transformou essa atuação na <b>KCEA</b>, a primeira plataforma de matchmaking executivo. O mercado trata a contratação de uma assessoria executiva como recrutamento comum: preencher a vaga. A KCEA une tecnologia e curadoria humana para conectar executivos e empresas a profissionais com aderência técnica, comportamental e cultural, e acompanha a relação depois da contratação.",
@@ -131,12 +134,15 @@ T = {
     dict(id="planejamento", aba="Strategic Planning", selo="Strategic Planning", h="From strategy to the daily operation.",
          sub="Goals broken down into targets, indicators and action plans the company can actually follow.", cta="Plan with KC",
          msg="Hello! I would like to talk about Strategic Planning."),
+    dict(id="processos", aba="Process Management", selo="Process Management", h="Operational excellence through in-depth process analysis.",
+         sub="We specialize in identifying improvement opportunities and implementing tailored solutions to boost your company's performance.",
+         cta="Improve my processes", msg="Hello! I would like to talk about Process Management."),
     dict(id="pmo", aba="PMO as a Service", selo="PMO as a Service", h="A project management office, without building one.",
          sub="Professionals allocated to your company, selected and supervised by KC, to keep your standards, deadlines and values.",
          cta="Discover the PMO", msg="Hello! I would like to talk about PMO as a Service."),
-    dict(id="diagnostico", aba="Company Diagnosis", selo="Company Diagnosis", h="Before any solution, we seek to understand.",
-         sub="A complete diagnosis of processes, flows, critical areas and opportunities, so you know where to start.",
-         cta="Request a diagnosis", msg="Hello! I would like to talk about the Company Diagnosis."),
+    dict(id="diagnostico", aba="Management Diagnosis", selo="Management Diagnosis", h="Before any solution, we seek to understand.",
+         sub="A complete diagnosis of processes, people, technology, critical areas and opportunities, so you know where to start.",
+         cta="Request a FREE diagnosis!", msg="Hello! I would like to request the free Management Diagnosis."),
     dict(id="treinamentos", aba="Corporate Training", selo="Corporate Training", h="A new way of looking at people management.",
          sub="Experiential training that uses photography to develop leadership, culture and results. For leaders, managers and teams in every area.",
          cta="Discover the experience"),
@@ -147,7 +153,7 @@ T = {
   cap=[
     dict(img="consultoria", q="The core of our work", h="Management Consulting", p=[
       "In <b>Management Consulting</b>, we transform how companies organize and conduct their businesses. We work on structuring processes, routine management and strategic support so that leaders and teams have more clarity, efficiency and sustainable results.",
-      "We start with a complete company diagnosis and move on to strategic planning, process review, organizational structuring and strategic support in finance, including FP&amp;A and internal audits. When a client needs structure for its projects, we offer PMO as a Service."]),
+      "We start with a complete company diagnosis and move on to strategic planning, process review, organizational structuring and strategic support across the different areas of your business. When a client needs structure for its projects, we offer PMO as a Service."]),
     dict(img="assessoria", q="Since 2026, KCEA", h="Executive Assistance", p=[
       "In <b>Executive Assistance</b>, we work side by side with managers and entrepreneurs, offering high-level strategic and operational support. With technical, analytical and confidential work, we ensure that leaders have time to focus on growing the business, while we take care of the organization, prioritization and execution of operational demands."],
       ev=["In 2026, KC turned this work into <b>KCEA</b>, the first executive matchmaking platform. The market treats hiring an executive assistant as ordinary recruiting: filling a position. KCEA combines technology and human curation to connect executives and companies with professionals who fit technically, behaviorally and culturally, and it follows the relationship after the hire.",
@@ -193,7 +199,7 @@ T = {
 ),
 }
 PINOS = {"brasil": (47.86, 78.55), "eua": (17.94, 24.12), "inglaterra": (75.22, 12.71), "franca": (76.68, 15.04), "suica": (79.68, 16.71)}
-SLIDE_IMG = {"planejamento": ("slide-planejamento-v10.webp", "64% 50%"), "pmo": ("slide-pmo.webp", "70% 50%"), "diagnostico": ("slide-diagnostico.webp", "58% 50%"), "treinamentos": ("slide-treinamentos.webp", "72% 50%")}
+SLIDE_IMG = {"planejamento": ("slide-planejamento-v10.webp", "64% 50%"), "pmo": ("slide-pmo.webp", "70% 50%"), "processos": ("slide-processos.webp", "58% 50%"), "diagnostico": ("slide-diagnostico-v2.webp", "58% 50%"), "treinamentos": ("slide-treinamentos.webp", "72% 50%")}
 SECOES = ["atuacao", "clientes", "depoimentos", "quem-conduz"]
 
 def fora(url, txt, cls="", L=None):
@@ -344,7 +350,7 @@ def inicial(k):
                         f'<img src="{r}assets/parceiros/viafoto-branco.webp" width="480" height="110" alt="Instituto ViaFoto">'
                         f'<img class="moveon" src="{r}assets/parceiros/moveon-branco.webp" width="480" height="151" alt="MoveOn"></div></div>')
         ativo = " ativo" if i == 0 else ""
-        s.append(f'''  <div class="slide{ativo}" id="{sl["id"]}" role="tabpanel" aria-roledescription="slide" aria-label="{i + 1} / 5: {sl["aba"]}" aria-labelledby="aba-{i}">
+        s.append(f'''  <div class="slide{ativo}" id="{sl["id"]}" role="tabpanel" aria-roledescription="slide" aria-label="{i + 1} / {len(L["slides"])}: {sl["aba"]}" aria-labelledby="aba-{i}">
     <div class="slide-midia">{midia}</div><div class="slide-sombra" aria-hidden="true"></div>
     <div class="slide-texto"><div class="miolo">
       <p class="slide-selo anima" style="--d:0">{sl["selo"]}</p>
@@ -355,7 +361,7 @@ def inicial(k):
     {parceria}
   </div>
 ''')
-    abas = "".join(f'<li><button class="aba" type="button" role="tab" id="aba-{i}" aria-controls="{sl["id"]}" aria-selected="{"true" if i == 0 else "false"}"><i></i>{sl["aba"]}<span class="so-leitor"> ({i + 1}/5)</span></button></li>' for i, sl in enumerate(L["slides"]))
+    abas = "".join(f'<li><button class="aba" type="button" role="tab" id="aba-{i}" aria-controls="{sl["id"]}" aria-selected="{"true" if i == 0 else "false"}"><i></i>{sl["aba"]}<span class="so-leitor"> ({i + 1}/{len(L["slides"])})</span></button></li>' for i, sl in enumerate(L["slides"]))
     s.append(f'''  <div class="abas"><div class="miolo"><ol role="tablist" aria-label="{L["abas_rotulo"]}">{abas}</ol>
     <div class="abas-setas"><button class="anterior" type="button" aria-label="{L["anterior"]}">{ESQ}</button><button class="proximo" type="button" aria-label="{L["proximo"]}">{SETA}</button></div></div></div>
 </section>
