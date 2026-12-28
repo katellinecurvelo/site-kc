@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal KC | KC Consultoria em Gestão</title>
+<link rel="icon" href="/assets/marca/monograma-kc.svg">
+<style>
+:root{--n1:#0B1828;--n2:#11243A;--n3:#1B3550;--card:rgba(27,51,76,.72);--line:#2C4562;--line2:#35506E;--txt:#F2F0EA;--txt2:#B9C2D0;--txt3:#8FA0B6;--brass:#C88D1E;--brass2:#DDA640;--ok:#7FD3B4;--no:#F0A796}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--txt);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 700px at 25% 10%,var(--n3) 0%,var(--n2) 45%,var(--n1) 100%) fixed}
+button{font:inherit;color:inherit}
+.hide{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 32px 40px;min-height:100vh;display:flex;flex-direction:column}
+.eb{color:var(--brass2);font-weight:700;font-size:14px;margin:0 0 8px}
+h1{font:800 44px/1.08 Inter,system-ui,sans-serif;letter-spacing:-1.2px;margin:0 0 12px;color:#fff}
+.s{color:var(--txt2);font-size:17px;margin:0}
+/* login */
+.lg{max-width:440px;margin:0 auto;padding:11vh 24px 40px;text-align:center}
+.lg img{width:250px;max-width:72vw;display:block;margin:0 auto 32px}
+.lg h1{font-size:36px}
+.box{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:left}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1F1F1F;font-weight:600;border-radius:9px;padding:13px;font-size:15px}
+.gbtn:hover{background:#F1F3F4}.gbtn:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+.gbtn svg{width:20px;height:20px}
+.err{color:var(--no);font-size:14px;min-height:20px;margin:12px 0 0}
+.lg small{display:block;color:#7E8DA3;margin-top:20px;font-size:12.5px}
+/* home */
+.hero{display:flex;align-items:center;gap:44px;margin:12px 0 44px;flex-wrap:wrap}
+.hero img{width:230px;max-width:60vw}
+.div{width:1px;align-self:stretch;min-height:120px;background:linear-gradient(transparent,var(--brass) 20%,var(--brass) 80%,transparent);opacity:.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;min-height:220px;padding:28px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--brass)}
+.card:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+.ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#203C58;border:1px solid var(--line2);color:var(--brass2);margin-bottom:30px}
+.ic svg{width:26px;height:26px}
+.card h3{font:800 23px/1.15 Inter,system-ui,sans-serif;color:#fff;margin:0 0 8px}
+.card p{margin:0;color:var(--txt2);font-size:15px}
+.badge{position:absolute;right:20px;top:22px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--brass2);border:1px solid rgba(221,166,64,.55);border-radius:999px;padding:4px 10px}
+.foot{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--txt2);font-size:14px}
+.foot b{color:var(--brass);font-weight:500;margin:0 10px}
+.who{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.out{all:unset;cursor:pointer;color:var(--brass2);font-weight:700;border:1px solid var(--brass);border-radius:9px;padding:8px 16px}
+.out:hover{background:rgba(200,141,30,.12)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 26px}
+.top h1{font-size:38px}
+/* admin */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font:800 21px Inter,system-ui,sans-serif;color:#fff}
+.panel .s{font-size:14px;margin-bottom:16px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--txt3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid #22384F;vertical-align:middle}
+td small{color:var(--txt3)}
+.tg{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tg.on{background:rgba(46,138,110,.2);color:var(--ok)}.tg.off{background:rgba(180,96,79,.22);color:var(--no)}
+.ab{all:unset;cursor:pointer;color:var(--brass2);font-weight:600;font-size:13px;border:1px solid rgba(200,141,30,.6);border-radius:7px;padding:6px 12px;display:inline-block;margin:2px 4px 2px 0}
+.ab:hover{background:rgba(200,141,30,.12)}.ab.solid{background:var(--brass);color:#152B40;border-color:var(--brass)}
+.ab:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(6,12,22,.62);display:grid;place-items:center;padding:16px}
+.modal form{width:min(460px,100%);background:#152B40;border:1px solid var(--line2);border-radius:14px;padding:24px}
+.modal h3{margin:0 0 14px;font:800 20px Inter,system-ui,sans-serif;color:#fff}
+.modal label{display:block;font-size:13px;color:var(--txt2);margin:0 0 6px}
+.modal input[type=text],.modal input[type=email],.modal select{width:100%;background:#0F2235;border:1px solid var(--line2);border-radius:9px;color:#fff;padding:10px 12px;font-size:15px;margin-bottom:14px}
+.modal input:focus,.modal select:focus{outline:none;border-color:var(--brass)}
+.ck{display:flex;gap:8px;align-items:center;margin:0 0 8px;color:var(--txt)!important;font-size:14px!important}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0B1828;border:1px solid var(--line2);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50}
+.load{display:grid;place-items:center;min-height:100vh;color:var(--txt2)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.wrap{padding:28px 18px}h1,.top h1{font-size:30px}.div{display:none}.hero{gap:20px;margin-bottom:28px}.card{min-height:0}.ic{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="load" id="vLoad">Carregando…</div>
+
+<div class="hide" id="vLogin">
+ <div class="lg">
+  <img src="/assets/marca/kc-consultoria-negativo-720.webp" alt="KC Consultoria em Gestão">
+  <p class="eb">Área do colaborador</p>
+  <h1>Bem-vindo à KC</h1>
+  <p class="s">Entre com o seu e-mail da KC para acessar o seu espaço de trabalho.</p>
+  <div class="box">
+   <button class="gbtn" type="button" id="btGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+   <p class="err" id="lgErr" role="alert"></p>
+  </div>
+  <small>Acesso exclusivo da equipe KC Consultoria em Gestão.</small>
+ </div>
+</div>
+
+<div class="hide" id="vHome">
+ <div class="wrap">
+  <div class="hero">
+   <img src="/assets/marca/kc-consultoria-negativo-720.webp" alt="KC Consultoria em Gestão">
+   <div class="div"></div>
+   <div><p class="eb">Seu espaço de trabalho</p><h1>Escolha sua área</h1><p class="s" id="hello"></p></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="foot"><div>Portal KC<b>/</b>Início</div><div class="who"><span id="whoName"></span><button class="out" type="button" data-sair>Sair</button></div></div>
+ </div>
+</div>
+
+<div class="hide" id="vAdm">
+ <div class="wrap">
+  <div class="top">
+   <div><p class="eb">Área da administradora</p><h1>Administração</h1><p class="s">Quem acessa o portal, com qual perfil, e os últimos acessos.</p></div>
+   <div><button class="ab" type="button" data-home>← Início</button></div>
+  </div>
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h2>Pessoas com acesso</h2><p class="s">Só entra no portal quem estiver aqui e ativo. O login é sempre com o e-mail da KC.</p></div><button class="ab solid" type="button" id="btNovo">Incluir pessoa</button></div>
+   <div class="tw"><table id="tbUsers"></table></div>
+  </div>
+  <div class="panel">
+   <h2>Últimos acessos e alterações</h2><p class="s">Os 30 registros mais recentes.</p>
+   <div class="tw"><table id="tbLog"></table></div>
+  </div>
+  <div class="foot"><div>Portal KC<b>/</b>Administração</div><div class="who"><button class="out" type="button" data-sair>Sair</button></div></div>
+ </div>
+</div>
+
+<div class="modal hide" id="mUser">
+ <form id="fUser">
+  <h3 id="mTitle">Incluir pessoa</h3>
+  <label for="uNome">Nome</label><input type="text" id="uNome" required>
+  <label for="uEmail">E-mail da KC</label><input type="email" id="uEmail" required>
+  <label for="uPapel">Perfil</label><select id="uPapel"><option value="equipe">Equipe</option><option value="admin">Administradora</option></select>
+  <label>Áreas restritas</label>
+  <label class="ck"><input type="checkbox" id="aFin"> Financeiro</label>
+  <label class="ck"><input type="checkbox" id="aJur"> Jurídico</label>
+  <label class="ck"><input type="checkbox" id="aCom"> Comercial</label>
+  <label class="ck"><input type="checkbox" id="aBsc"> Planejamento Estratégico</label>
+  <label class="ck"><input type="checkbox" id="uAtivo" checked> Acesso ativo</label>
+  <div class="row"><button class="ab" type="button" id="mCancel">Cancelar</button><button class="ab solid" type="submit">Salvar</button></div>
+ </form>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script src="firebase-config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
